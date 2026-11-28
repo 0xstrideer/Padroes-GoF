@@ -1,16 +1,14 @@
 <?php
 
-require_once 'AdaptadorJsonParaXml.php';
+declare(strict_types=1);
 
-$json = '{"nome": "Gabriel", 
-          "idade": 20, 
-          "cargo": "estudante", 
-          "contatos": {"email": "gabriel@gmail.com", "telefone": "(00) 00000-0000"}}';
+require_once __DIR__ . '/AdaptadorJsonParaXml.php';
 
-$conversorJson = new ConversorJson();
-$adaptador = new AdaptadorJsonParaXml($conversorJson);
+// O cliente só aceita FonteXml...
+function exibirXml(FonteXml $fonte): void
+{
+    echo $fonte->obterXml();
+}
 
-$xml = $adaptador -> converter($json);
-
-echo $xml;
-?>
+// ...e o adaptador permite usar a ApiJson mesmo assim.
+exibirXml(new AdaptadorJsonParaXml(new ApiJson()));

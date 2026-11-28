@@ -1,22 +1,25 @@
 <?php
 
-require_once 'Relatorio.php';
-require_once 'Contrato.php';
+declare(strict_types=1);
 
-function clonarEExibir(Documento $documento) 
-{
-    $documentoClonado = $documento -> clonar();
-    $documentoClonado -> exibir();
-}
+require_once __DIR__ . '/Relatorio.php';
+require_once __DIR__ . '/Contrato.php';
 
-$relatorioOriginal = new Relatorio("Vendas Anuais", "Este relatório contém os dados de vendas anuais...");
-$contratoOriginal = new Contrato("Empresa A e Empresa B...");
+$relatorio = new Relatorio('Vendas Anuais', 'Dados de vendas de 2023');
+$contrato = new Contrato('Empresa A e Empresa B', ['Prazo de 12 meses', 'Multa de 10%']);
 
-echo "Documento Original:<br>";
-$relatorioOriginal -> exibir();
-$contratoOriginal -> exibir();
+// Cria cópias a partir dos objetos existentes e altera só o que muda.
+$relatorioCopia = $relatorio->clonar();
+$relatorioCopia->titulo = 'Vendas Anuais (cópia)';
+$relatorioCopia->conteudo = 'Dados de vendas de 2024';
 
-echo "<br>Documento Clonado:<br>";
-clonarEExibir($relatorioOriginal);
-clonarEExibir($contratoOriginal);
-?>
+$contratoCopia = $contrato->clonar();
+$contratoCopia->partes = 'Empresa A e Empresa C';
+
+echo 'Originais:' . PHP_EOL;
+$relatorio->exibir();
+$contrato->exibir();
+
+echo PHP_EOL . 'Clones (os originais não foram alterados):' . PHP_EOL;
+$relatorioCopia->exibir();
+$contratoCopia->exibir();

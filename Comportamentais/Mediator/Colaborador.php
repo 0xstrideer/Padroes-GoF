@@ -1,39 +1,28 @@
 <?php
 
-require_once 'Mediator.php';
+declare(strict_types=1);
 
+require_once __DIR__ . '/Mediador.php';
+
+/**
+ * Os colaboradores não se conhecem: falam apenas com o mediador.
+ */
 class Colaborador
 {
-  private $nome;
-  private $mediador;
+    public function __construct(
+        public readonly string $nome,
+        private Mediador $mediador,
+    ) {
+    }
 
-  public function __construct($nome, Mediator $mediador)
-  {
-    $this -> nome = $nome;
-    $this -> mediador = $mediador;
-  }
+    public function enviar(string $mensagem): void
+    {
+        echo "{$this->nome} enviou: {$mensagem}" . PHP_EOL;
+        $this->mediador->enviar($mensagem, $this);
+    }
 
-  public function enviarMensagem($mensagem)
-  {
-    echo $this -> nome . " enviou a mensagem: $mensagem\n";
-    $this -> mediador->notificar($this, $mensagem);
-  }
-
-  public function receberMensagem($mensagem)
-  {
-    echo $this->nome . " recebeu a mensagem: $mensagem\n";
-  }
-
-  // ===========================================================================
-
-  public function getNome()
-  {
-    return $this -> nome;
-  }
-
-  public function setNome($nome)
-  {
-    $this -> nome = $nome;
-  }
+    public function receber(string $mensagem, Colaborador $remetente): void
+    {
+        echo "  {$this->nome} recebeu de {$remetente->nome}: {$mensagem}" . PHP_EOL;
+    }
 }
-?>

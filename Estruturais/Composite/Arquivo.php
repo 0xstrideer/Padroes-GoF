@@ -1,19 +1,24 @@
 <?php
 
-require_once 'Componente.php';
+declare(strict_types=1);
 
-class Arquivo implements Componente 
+require_once __DIR__ . '/Componente.php';
+
+class Arquivo implements Componente
 {
-  private $nome;
+    public function __construct(
+        private string $nome,
+        private int $tamanhoKb,
+    ) {
+    }
 
-  public function __construct($nome) 
-  {
-      $this -> nome = $nome;
-  }
+    public function getTamanho(): int
+    {
+        return $this->tamanhoKb;
+    }
 
-  public function exibir($nivel) 
-  {
-    echo str_repeat("-", $nivel) . $this -> nome . "<br>";
-  }
+    public function exibir(int $nivel = 0): void
+    {
+        echo str_repeat('  ', $nivel) . "- {$this->nome} ({$this->tamanhoKb} KB)" . PHP_EOL;
+    }
 }
-?>

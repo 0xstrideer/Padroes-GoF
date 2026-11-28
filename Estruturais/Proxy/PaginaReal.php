@@ -1,17 +1,18 @@
 <?php
 
-class PaginaReal
-{
-    private $conteudo;
+declare(strict_types=1);
 
-    public function __construct($conteudo)
+require_once __DIR__ . '/Pagina.php';
+
+class PaginaReal implements Pagina
+{
+    public function __construct(private string $conteudo)
     {
-        $this -> conteudo = $conteudo;
+        echo '(carregando página real...)' . PHP_EOL;
     }
 
-    public function exibir()
+    public function exibir(): void
     {
-        echo "Exibindo conteúdo da página: {$this -> conteudo}<br>";
+        echo "Conteúdo da página: {$this->conteudo}" . PHP_EOL;
     }
 }
-?>

@@ -1,30 +1,25 @@
 <?php
 
-require_once 'Caractere.php';
-require_once 'Fonte.php';
-require_once 'CaractereFlyweightFactory.php';
+declare(strict_types=1);
 
-$flyweightFactory = new CaractereFlyweightFactory();
+require_once __DIR__ . '/FabricaFontes.php';
+require_once __DIR__ . '/Caractere.php';
 
-$fonte1 = $flyweightFactory->obterFonte('Arial', 12);
-$fonte2 = $flyweightFactory->obterFonte('Consolas', 12);
-$fonte3 = $flyweightFactory->obterFonte('Times', 14);
+$fabrica = new FabricaFontes();
+$caracteres = [];
 
-$caractere1 = new Caractere('A', 0, 0);
-$caractere2 = new Caractere('B', 10, 0);
-$caractere3 = new Caractere('C', 20, 0);
-$caractere4 = new Caractere('D', 30, 0);
+// Título em Arial 14, corpo em Times 12.
+foreach (str_split('TITULO') as $i => $letra) {
+    $caracteres[] = new Caractere($letra, $i * 10, 0, $fabrica->obter('Arial', 14));
+}
 
-$caractere1->exibir();
-$fonte1->exibir();
+foreach (str_split('texto do corpo') as $i => $letra) {
+    $caracteres[] = new Caractere($letra, $i * 8, 20, $fabrica->obter('Times', 12));
+}
 
-$caractere2->exibir();
-$fonte1->exibir();
+$caracteres[0]->exibir();
+$caracteres[6]->exibir();
 
-$caractere3->exibir();
-$fonte3->exibir();
-
-$caractere4->exibir();
-$fonte2->exibir();
-
-?>
+echo PHP_EOL;
+echo 'Caracteres criados: ' . count($caracteres) . PHP_EOL;
+echo 'Fontes criadas: ' . $fabrica->totalCriadas() . PHP_EOL;

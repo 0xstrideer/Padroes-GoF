@@ -1,20 +1,13 @@
 <?php
 
-require_once 'Forma.php';
-require_once 'Cor.php';
+declare(strict_types=1);
 
-class Circulo implements Forma 
+require_once __DIR__ . '/Forma.php';
+
+class Circulo extends Forma
 {
-    private $cor;
-
-    public function __construct(Cor $cor)
+    public function desenhar(): void
     {
-        $this -> cor = $cor;
-    }
-
-    public function desenhar()
-    {
-        echo "Desenhando um círculo com a cor: " . $this -> cor -> preencher();
+        echo "Desenhando um círculo {$this->cor->getNome()}" . PHP_EOL;
     }
 }
-?>

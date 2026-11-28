@@ -1,29 +1,16 @@
 <?php
 
-require_once 'Biblioteca.php';
-require_once 'Livro.php';
+declare(strict_types=1);
 
-$livro1 = new Livro("O Senhor dos Anéis");
-$livro2 = new Livro("Dom Quixote");
-$livro3 = new Livro("A Caverna");
-$livro4 = new Livro("O Pequeno Príncipe");
+require_once __DIR__ . '/Biblioteca.php';
 
-$biblioteca = new Biblioteca([$livro1, $livro2, $livro3, $livro4]);
+$biblioteca = new Biblioteca();
+$biblioteca->adicionar(new Livro('O Senhor dos Anéis'));
+$biblioteca->adicionar(new Livro('Dom Quixote'));
+$biblioteca->adicionar(new Livro('O Pequeno Príncipe'));
+$biblioteca->adicionar(new Livro('1984'));
 
-echo "Livros na biblioteca:<br>";
-
-for ($biblioteca -> primeiro(); ! $biblioteca -> fim(); $biblioteca -> proximo()) 
-{
-  echo $biblioteca -> atual() -> getTitulo() . "<br>";
+// O cliente percorre a coleção sem saber como ela é armazenada por dentro.
+foreach ($biblioteca as $posicao => $livro) {
+    echo ($posicao + 1) . ". {$livro->titulo}" . PHP_EOL;
 }
-
-$novoLivro = new Livro("1984");
-$biblioteca -> adicionarLivro($novoLivro);
-
-echo "<br>Livros na biblioteca após adicionar um novo livro:<br>";
-
-for ($biblioteca -> primeiro(); ! $biblioteca -> fim(); $biblioteca -> proximo()) 
-{
-  echo $biblioteca -> atual() -> getTitulo() . "<br>";
-}
-?>

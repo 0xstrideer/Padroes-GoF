@@ -1,22 +1,18 @@
 <?php
 
-require_once 'Funcionario.php';
-require_once 'Departamento.php';
-require_once 'VisitanteCalculadora.php';
+declare(strict_types=1);
 
-$funcionario1 = new Funcionario("João", 3000);
-$funcionario2 = new Funcionario("Maria", 4000);
+require_once __DIR__ . '/Departamento.php';
+require_once __DIR__ . '/VisitanteAumento.php';
+require_once __DIR__ . '/VisitanteBonus.php';
 
-$departamento = new Departamento("TI");
-$departamento->adicionarFuncionario($funcionario1);
-$departamento->adicionarFuncionario($funcionario2);
+$ti = new Departamento('TI');
+$ti->adicionar(new Funcionario('João', 3000));
+$ti->adicionar(new Funcionario('Maria', 4000));
 
-$visitante = new VisitanteCalculadora();
+// Novas operações sobre os mesmos objetos, sem alterar Funcionario nem Departamento.
+$ti->aceitar(new VisitanteAumento());
 
-echo "Visitando funcionários:\n";
-$funcionario1->aceitar($visitante);
-$funcionario2->aceitar($visitante);
+echo PHP_EOL;
 
-echo "\nVisitando departamento:\n";
-$departamento->aceitar($visitante);
-?>
+$ti->aceitar(new VisitanteBonus());

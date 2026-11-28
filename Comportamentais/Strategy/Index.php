@@ -1,16 +1,17 @@
 <?php
 
-require_once 'Contexto.php';
-require_once 'EstrategiaSoma.php';
-require_once 'EstrategiaSubtracao.php';
-require_once 'EstrategiaMultiplicacao.php';
+declare(strict_types=1);
 
-$contexto = new Contexto(new EstrategiaSoma());
-echo "Resultado da soma: " . $contexto -> executarOperacao(5, 3) . "\n";
+require_once __DIR__ . '/Calculadora.php';
+require_once __DIR__ . '/Soma.php';
+require_once __DIR__ . '/Subtracao.php';
+require_once __DIR__ . '/Multiplicacao.php';
 
-$contexto -> setEstrategia(new EstrategiaSubtracao());
-echo "Resultado da subtração: " . $contexto -> executarOperacao(5, 3) . "\n";
+$calculadora = new Calculadora(new Soma());
+echo 'Soma: ' . $calculadora->calcular(5, 3) . PHP_EOL;
 
-$contexto -> setEstrategia(new EstrategiaMultiplicacao());
-echo "Resultado da multiplicação: " . $contexto -> executarOperacao(5, 3) . "\n";
-?>
+$calculadora->setOperacao(new Subtracao());
+echo 'Subtração: ' . $calculadora->calcular(5, 3) . PHP_EOL;
+
+$calculadora->setOperacao(new Multiplicacao());
+echo 'Multiplicação: ' . $calculadora->calcular(5, 3) . PHP_EOL;

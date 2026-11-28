@@ -1,10 +1,12 @@
 <?php
 
-require_once 'Objeto.php';
+declare(strict_types=1);
 
-$objeto = new Objeto();
+require_once __DIR__ . '/Semaforo.php';
 
-$objeto -> executar();
-$objeto -> executar();
-$objeto -> executar();
-?>
+$semaforo = new Semaforo();
+
+for ($i = 0; $i < 4; $i++) {
+    echo 'Semáforo: ' . $semaforo->getEstado() . PHP_EOL;
+    $semaforo->avancar();
+}

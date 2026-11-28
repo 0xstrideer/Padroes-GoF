@@ -1,23 +1,25 @@
 <?php
 
-require_once 'Origem.php';
-require_once 'Caretaker.php';
+declare(strict_types=1);
 
-$origem = new Origem();
-$caretaker = new Caretaker();
+require_once __DIR__ . '/Historico.php';
 
-$origem->setEstado("Estado 1");
-$caretaker->adicionarMemento($origem->criarMemento());
+$editor = new Editor();
+$historico = new Historico($editor);
 
-$origem->setEstado("Estado 2");
-$caretaker->adicionarMemento($origem->criarMemento());
+$historico->salvar();
+$editor->escrever('Olá');
 
-$origem->setEstado("Estado 3");
-echo "Estado atual: " . $origem->getEstado() . "\n";
+$historico->salvar();
+$editor->escrever(', mundo');
 
-$origem->restaurarMemento($caretaker->obterMemento(0));
-echo "Estado após restauração: " . $origem->getEstado() . "\n";
+$historico->salvar();
+$editor->escrever('! Texto errado...');
 
-$origem->restaurarMemento($caretaker->obterMemento(1));
-echo "Estado após restauração: " . $origem->getEstado() . "\n";
-?>
+echo "Texto atual: \"{$editor->getTexto()}\"" . PHP_EOL;
+
+$historico->desfazer();
+echo "Desfazer:    \"{$editor->getTexto()}\"" . PHP_EOL;
+
+$historico->desfazer();
+echo "Desfazer:    \"{$editor->getTexto()}\"" . PHP_EOL;

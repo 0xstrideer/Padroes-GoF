@@ -1,22 +1,19 @@
 <?php
 
-require_once 'Lampada.php';
-require_once 'ComandoLampadaAcender.php';
-require_once 'ComandoLampadaApagar.php';
-require_once 'ControleRemoto.php';
+declare(strict_types=1);
+
+require_once __DIR__ . '/AcenderLampada.php';
+require_once __DIR__ . '/ApagarLampada.php';
+require_once __DIR__ . '/ControleRemoto.php';
 
 $lampada = new Lampada();
+$controle = new ControleRemoto();
 
-$comandoAcender = new ComandoLampadaAcender($lampada);
-$comandoApagar = new ComandoLampadaApagar($lampada);
+echo 'Pressionando "acender":' . PHP_EOL;
+$controle->pressionar(new AcenderLampada($lampada));
 
-$controleRemoto = new ControleRemoto();
+echo PHP_EOL . 'Pressionando "apagar":' . PHP_EOL;
+$controle->pressionar(new ApagarLampada($lampada));
 
-echo "Comando para acender a lâmpada:<br>";
-$controleRemoto->setComando($comandoAcender);
-$controleRemoto->pressionarBotao();
-
-echo "<br>Comando para apagar a lâmpada:<br>";
-$controleRemoto->setComando($comandoApagar);
-$controleRemoto->pressionarBotao();
-?>
+echo PHP_EOL . 'Desfazendo a última ação:' . PHP_EOL;
+$controle->desfazer();

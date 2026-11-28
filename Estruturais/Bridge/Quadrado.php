@@ -1,20 +1,13 @@
 <?php
 
-require_once 'Forma.php';
-require_once 'Cor.php';
+declare(strict_types=1);
 
-class Quadrado implements Forma 
+require_once __DIR__ . '/Forma.php';
+
+class Quadrado extends Forma
 {
-    private $cor;
-
-    public function __construct(Cor $cor)
+    public function desenhar(): void
     {
-        $this -> cor = $cor;
-    }
-
-    public function desenhar()
-    {
-        echo "Desenhando um quadrado com a cor: " . $this -> cor -> preencher();
+        echo "Desenhando um quadrado {$this->cor->getNome()}" . PHP_EOL;
     }
 }
-?>

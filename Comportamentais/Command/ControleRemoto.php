@@ -1,17 +1,32 @@
 <?php
 
+declare(strict_types=1);
+
+require_once __DIR__ . '/Comando.php';
+
+/**
+ * Invocador: executa comandos sem saber o que eles fazem, e guarda um histórico para desfazer.
+ */
 class ControleRemoto
 {
-  private $comando;
+    /** @var Comando[] */
+    private array $historico = [];
 
-  public function setComando(Comando $comando)
-  {
-    $this -> comando = $comando;
-  }
+    public function pressionar(Comando $comando): void
+    {
+        $comando->executar();
+        $this->historico[] = $comando;
+    }
 
-  public function pressionarBotao()
-  {
-    $this -> comando -> executar();
-  }
+    public function desfazer(): void
+    {
+        $ultimo = array_pop($this->historico);
+
+        if ($ultimo === null) {
+            echo 'Nada para desfazer.' . PHP_EOL;
+            return;
+        }
+
+        $ultimo->desfazer();
+    }
 }
-?>

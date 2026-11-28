@@ -1,11 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 class Estoque
 {
-  public function verificarEstoque($produto, $quantidade)
-  {
-    echo "Verificando estoque para o produto: $produto...<br>";
-    return $quantidade <= 10;
-  }
+    private const LIMITE = 10;
+
+    public function temDisponivel(string $produto, int $quantidade): bool
+    {
+        echo "Verificando estoque de {$produto}..." . PHP_EOL;
+        return $quantidade <= self::LIMITE;
+    }
 }
-?>

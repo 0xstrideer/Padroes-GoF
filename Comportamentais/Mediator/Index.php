@@ -1,23 +1,15 @@
 <?php
 
-require_once 'Colaborador.php';
-require_once 'ConcreteMediator.php';
+declare(strict_types=1);
 
-$mediador = new ConcreteMediator();
+require_once __DIR__ . '/SalaDeChat.php';
 
-$colaboradorA = new Colaborador("Colaborador A", $mediador);
-$colaboradorB = new Colaborador("Colaborador B", $mediador);
-$colaboradorC = new Colaborador("Colaborador C", $mediador);
+$sala = new SalaDeChat();
 
-$mediador -> registrarColaborador($colaboradorA);
-$mediador -> registrarColaborador($colaboradorB);
-$mediador -> registrarColaborador($colaboradorC);
+$ana = $sala->entrar('Ana');
+$bruno = $sala->entrar('Bruno');
+$carla = $sala->entrar('Carla');
 
-$colaboradorA -> enviarMensagem("Olá, colegas!");
-$colaboradorB -> enviarMensagem("Como estão todos?");
-$colaboradorC -> enviarMensagem("Vamos fazer um brainstorming amanhã!");
-
-$colaboradorC -> setNome("Colaborador C Atualizado");
-echo "\nNome do colaborador C atualizado:\n";
-$colaboradorC -> enviarMensagem("Agora, meu nome foi atualizado!");
-?>
+$ana->enviar('Olá, pessoal!');
+$bruno->enviar('Como estão todos?');
+$carla->enviar('Vamos fazer um brainstorming amanhã!');

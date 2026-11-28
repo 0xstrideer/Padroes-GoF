@@ -1,26 +1,27 @@
 <?php
 
-require_once 'Documento.php';
+declare(strict_types=1);
 
-class Contrato implements Documento 
+require_once __DIR__ . '/Prototipo.php';
+
+class Contrato implements Prototipo
 {
-    private $partes;
-    private $clausulas;
-
-    public function __construct($partes, $clausulas) 
-    {
-        $this -> partes = $partes;
-        $this -> clausulas = $clausulas;
+    /**
+     * @param string[] $clausulas
+     */
+    public function __construct(
+        public string $partes,
+        public array $clausulas,
+    ) {
     }
 
-    public function exibir() 
+    public function clonar(): static
     {
-        echo "Contrato entre: " . $this -> partes . "<br>Cláusulas: " . $this -> clausulas . "<br>";
+        return clone $this;
     }
 
-    public function clonar() 
+    public function exibir(): void
     {
-        return new Contrato($this -> partes, $this -> clausulas);
+        echo "Contrato entre: {$this->partes} | Cláusulas: " . implode('; ', $this->clausulas) . PHP_EOL;
     }
 }
-?>

@@ -1,10 +1,12 @@
 <?php
 
+declare(strict_types=1);
+
 class Pagamento
 {
-  public function processarPagamento($formaPagamento)
-  {
-    echo "Processando pagamento via $formaPagamento...<br>";
-  }
+    public function processar(string $formaPagamento): bool
+    {
+        echo "Processando pagamento via {$formaPagamento}..." . PHP_EOL;
+        return true;
+    }
 }
-?>

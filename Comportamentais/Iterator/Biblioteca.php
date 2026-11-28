@@ -1,56 +1,24 @@
 <?php
 
-require_once 'Iterador.php';
+declare(strict_types=1);
 
-class Biblioteca implements Iterador
+require_once __DIR__ . '/IteradorLivros.php';
+
+/**
+ * Coleção: guarda os livros, mas delega o "como percorrer" para o IteradorLivros.
+ */
+class Biblioteca implements IteratorAggregate
 {
-  private $livros = [];
-  private $indice = 0;
+    /** @var Livro[] */
+    private array $livros = [];
 
-  public function __construct(array $livros = [])
-  {
-    $this -> livros = $livros;
-  }
+    public function adicionar(Livro $livro): void
+    {
+        $this->livros[] = $livro;
+    }
 
-  // ===========================================================================
-
-  public function primeiro()
-  {
-    $this -> indice = 0;
-  }
-
-  public function proximo()
-  {
-    $this -> indice++;
-  }
-
-  public function atual()
-  {
-    return $this -> livros[$this -> indice];
-  }
-
-  public function fim()
-  {
-    return $this -> indice >= count($this->livros);
-  }
-
-  // ===========================================================================
-
-  public function getLivros()
-  {
-    return $this -> livros;
-  }
-
-  public function setLivros(array $livros)
-  {
-    $this -> livros = $livros;
-  }
-
-  // ===========================================================================
-
-  public function adicionarLivro(Livro $livro)
-  {
-    $this -> livros[] = $livro;
-  }
+    public function getIterator(): IteradorLivros
+    {
+        return new IteradorLivros($this->livros);
+    }
 }
-?>

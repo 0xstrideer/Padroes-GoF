@@ -1,22 +1,13 @@
 <?php
 
-class Memento
+declare(strict_types=1);
+
+/**
+ * "Foto" imutável do estado do Editor em um momento.
+ */
+final class Memento
 {
-  private $estado;
-
-  public function __construct($estado)
-  {
-    $this -> estado = $estado;
-  }
-
-  public function getEstado()
-  {
-    return $this -> estado;
-  }
-
-  public function setEstado($estado)
-  {
-    $this -> estado = $estado;
-  }
+    public function __construct(public readonly string $texto)
+    {
+    }
 }
-?>

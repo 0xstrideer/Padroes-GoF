@@ -1,41 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
+require_once __DIR__ . '/Fonte.php';
+
+/**
+ * Guarda o estado extrínseco (símbolo e posição) e só uma referência à Fonte compartilhada.
+ */
 class Caractere
 {
-  private $conteudo;
-  private $posicaoX;
-  private $posicaoY;
+    public function __construct(
+        private string $simbolo,
+        private int $x,
+        private int $y,
+        private Fonte $fonte,
+    ) {
+    }
 
-  public function __construct($conteudo, $posicaoX, $posicaoY)
-  {
-      $this -> conteudo = $conteudo;
-      $this -> posicaoX = $posicaoX;
-      $this -> posicaoY = $posicaoY;
-  }
-
-  // ===========================================================================
-
-  public function getConteudo()
-  {
-      return $this -> conteudo;
-  }
-
-  public function getPosicaoX()
-  {
-      return $this -> posicaoX;
-  }
-
-  public function getPosicaoY()
-  {
-      return $this -> posicaoY;
-  }
-
-  // ===========================================================================
-
-  public function exibir()
-  {
-      echo "Caractere: {$this->conteudo}, 
-            Posição: ({$this->posicaoX}, {$this->posicaoY})<br>";
-  }
+    public function exibir(): void
+    {
+        echo "'{$this->simbolo}' em ({$this->x}, {$this->y}) com {$this->fonte->nome} {$this->fonte->tamanho}pt" . PHP_EOL;
+    }
 }
-?>

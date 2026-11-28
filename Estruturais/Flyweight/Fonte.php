@@ -1,34 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * Flyweight: estado intrínseco (compartilhado e imutável).
+ */
 class Fonte
 {
-  private $nome;
-  private $tamanho;
-
-  public function __construct($nome, $tamanho)
-  {
-    $this -> nome = $nome;
-    $this -> tamanho = $tamanho;
-  }
-
-  // ===========================================================================
-  
-  public function getNome()
-  {
-    return $this -> nome;
-  }
-
-  public function getTamanho()
-  {
-    return $this -> tamanho;
-  }
-
-  // ===========================================================================
-
-  public function exibir()
-  {
-    echo "Fonte: {$this -> nome}, 
-          Tamanho: {$this -> tamanho}<br>";
-  }
+    public function __construct(
+        public readonly string $nome,
+        public readonly int $tamanho,
+    ) {
+    }
 }
-?>

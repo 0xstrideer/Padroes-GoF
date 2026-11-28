@@ -1,16 +1,20 @@
 <?php
 
-require_once 'Circulo.php';
-require_once 'Quadrado.php';
-require_once 'Vermelho.php';
-require_once 'Azul.php';
+declare(strict_types=1);
 
-$vermelho = new Vermelho();
-$azul = new Azul();
+require_once __DIR__ . '/Circulo.php';
+require_once __DIR__ . '/Quadrado.php';
+require_once __DIR__ . '/Vermelho.php';
+require_once __DIR__ . '/Azul.php';
 
-$circuloVermelho = new Circulo($vermelho);
-$quadradoAzul = new Quadrado($azul);
+// 2 formas x 2 cores = 4 combinações, sem precisar de classes como "CirculoVermelho".
+$formas = [
+    new Circulo(new Vermelho()),
+    new Circulo(new Azul()),
+    new Quadrado(new Vermelho()),
+    new Quadrado(new Azul()),
+];
 
-$circuloVermelho -> desenhar();
-$quadradoAzul -> desenhar();
-?>
+foreach ($formas as $forma) {
+    $forma->desenhar();
+}

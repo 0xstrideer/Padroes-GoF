@@ -1,12 +1,13 @@
 <?php
 
-require_once 'PaginaProxy.php';
+declare(strict_types=1);
 
-$usuarioAutenticado = true;
-$paginaProxy = new PaginaProxy($usuarioAutenticado);
-$paginaProxy -> exibir();
+require_once __DIR__ . '/PaginaProxy.php';
 
-$usuarioAutenticado = false;
-$paginaProxy = new PaginaProxy($usuarioAutenticado);
-$paginaProxy -> exibir();
-?>
+echo 'Usuário autenticado:' . PHP_EOL;
+$pagina = new PaginaProxy(usuarioAutenticado: true);
+$pagina->exibir();
+$pagina->exibir(); // a página real já foi criada, não carrega de novo
+
+echo PHP_EOL . 'Usuário não autenticado:' . PHP_EOL;
+(new PaginaProxy(usuarioAutenticado: false))->exibir();

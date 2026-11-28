@@ -1,12 +1,13 @@
 <?php
 
-require_once 'Cor.php';
+declare(strict_types=1);
 
-class Azul implements Cor 
+require_once __DIR__ . '/Cor.php';
+
+class Azul implements Cor
 {
-    public function preencher()
+    public function getNome(): string
     {
-        return "azul";
+        return 'azul';
     }
 }
-?>

@@ -1,25 +1,18 @@
 <?php
 
-require_once 'AtendenteNivel1.php';
-require_once 'AtendenteNivel2.php';
-require_once 'AtendenteNivel3.php';
+declare(strict_types=1);
 
-$atendenteNivel1 = new AtendenteNivel1();
-$atendenteNivel2 = new AtendenteNivel2();
-$atendenteNivel3 = new AtendenteNivel3();
+require_once __DIR__ . '/AtendenteNivel1.php';
+require_once __DIR__ . '/AtendenteNivel2.php';
+require_once __DIR__ . '/AtendenteNivel3.php';
 
-$atendenteNivel1 -> setProximoAtendente($atendenteNivel2);
-$atendenteNivel2 -> setProximoAtendente($atendenteNivel3);
+$suporte = new AtendenteNivel1();
+$suporte->setProximo(new AtendenteNivel2())
+        ->setProximo(new AtendenteNivel3());
 
-echo "Testando problema simples:<br>";
-$atendenteNivel1 -> tratarProblema("Problema simples");
+$problemas = ['problema simples', 'problema técnico', 'problema complexo', 'problema desconhecido'];
 
-echo "<br>Testando problema técnico:<br>";
-$atendenteNivel1 -> tratarProblema("Problema técnico");
-
-echo "<br>Testando problema complexo:<br>";
-$atendenteNivel1 -> tratarProblema("Problema complexo");
-
-echo "<br>Testando problema desconhecido:<br>";
-$atendenteNivel1 -> tratarProblema("Problema desconhecido");
-?>
+foreach ($problemas as $problema) {
+    echo PHP_EOL . "Chamado: {$problema}" . PHP_EOL;
+    $suporte->tratar($problema);
+}

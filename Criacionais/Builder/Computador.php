@@ -1,52 +1,21 @@
 <?php
 
-class Computador 
+declare(strict_types=1);
+
+class Computador
 {
-  private $processador;
-  private $ram;
-  private $armazenamento;
-  private $gpu;
+    public function __construct(
+        public readonly string $processador,
+        public readonly string $ram,
+        public readonly string $armazenamento,
+        public readonly ?string $gpu = null,
+    ) {
+    }
 
-  // =========================================================================
+    public function getDescricao(): string
+    {
+        $gpu = $this->gpu ?? 'vídeo integrado';
 
-  public function __construct() {}
-
-  // =========================================================================
-
-  public function getProcessador() 
-  { 
-    return $this -> processador; 
-  }
-  public function getRam() 
-  { 
-    return $this -> ram; 
-  }
-  public function getArmazenamento() 
-  { 
-    return $this -> armazenamento; 
-  }
-  public function getGpu() 
-  { 
-    return $this -> gpu; 
-  }
-
-  // =========================================================================
-
-  public function setProcessador($processador) 
-  { 
-    $this -> processador = $processador; 
-  }
-  public function setRam($ram) 
-  { 
-    $this -> ram = $ram; 
-  }
-  public function setArmazenamento($armazenamento) 
-  { 
-    $this -> armazenamento = $armazenamento; 
-  }
-  public function setGpu($gpu) 
-  { 
-    $this -> gpu = $gpu; 
-  }
+        return "Computador com {$this->processador}, {$this->ram}, {$this->armazenamento} e {$gpu}";
+    }
 }
-?>

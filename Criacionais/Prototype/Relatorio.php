@@ -1,26 +1,24 @@
 <?php
 
-require_once 'Documento.php';
+declare(strict_types=1);
 
-class Relatorio implements Documento 
+require_once __DIR__ . '/Prototipo.php';
+
+class Relatorio implements Prototipo
 {
-    private $titulo;
-    private $conteudo;
-
-    public function __construct($titulo, $conteudo) 
-    {
-        $this -> titulo = $titulo;
-        $this -> conteudo = $conteudo;
+    public function __construct(
+        public string $titulo,
+        public string $conteudo,
+    ) {
     }
 
-    public function exibir() 
+    public function clonar(): static
     {
-        echo "Relatório: " . $this -> titulo . "<br>Conteúdo: " . $this -> conteudo . "<br>";
+        return clone $this;
     }
 
-    public function clonar() 
+    public function exibir(): void
     {
-        return new Relatorio($this -> titulo, $this -> conteudo);
+        echo "Relatório: {$this->titulo} | Conteúdo: {$this->conteudo}" . PHP_EOL;
     }
 }
-?>

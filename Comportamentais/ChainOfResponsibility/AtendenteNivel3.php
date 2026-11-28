@@ -1,19 +1,13 @@
 <?php
 
-require_once 'Atendente.php';
+declare(strict_types=1);
+
+require_once __DIR__ . '/Atendente.php';
 
 class AtendenteNivel3 extends Atendente
 {
-  public function tratarProblema($problema)
-  {
-    if ($problema == "Problema complexo") 
+    protected function podeResolver(string $problema): bool
     {
-      echo "Atendente Nível 3: Resolvido problema complexo<br>";
-    } 
-    elseif ($this->proximoAtendente != null) 
-    {
-      echo "Atendente Nível 3: Não consegue resolver, problema escalado<br>";
+        return $problema === 'problema complexo';
     }
-  }
 }
-?>

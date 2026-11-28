@@ -1,31 +1,28 @@
 <?php
 
-require_once 'PaginaReal.php';
+declare(strict_types=1);
 
-class PaginaProxy
+require_once __DIR__ . '/PaginaReal.php';
+
+/**
+ * Proxy: controla o acesso à PaginaReal e só a cria quando realmente necessário.
+ */
+class PaginaProxy implements Pagina
 {
-  private $paginaReal;
-  private $usuarioAutenticado;
+    private ?PaginaReal $paginaReal = null;
 
-  public function __construct($usuarioAutenticado)
-  {
-    $this -> usuarioAutenticado = $usuarioAutenticado;
-  }
-
-  public function exibir()
-  {
-    if ($this -> usuarioAutenticado) 
+    public function __construct(private bool $usuarioAutenticado)
     {
-        if ($this -> paginaReal == null) 
-        {
-            $this -> paginaReal = new PaginaReal("Conteúdo protegido");
-        }
-        $this -> paginaReal->exibir();
-    } 
-    else 
-    {
-        echo "Acesso negado: usuário não autenticado!<br>";
     }
-  }
+
+    public function exibir(): void
+    {
+        if (!$this->usuarioAutenticado) {
+            echo 'Acesso negado: usuário não autenticado!' . PHP_EOL;
+            return;
+        }
+
+        $this->paginaReal ??= new PaginaReal('Conteúdo protegido');
+        $this->paginaReal->exibir();
+    }
 }
-?>

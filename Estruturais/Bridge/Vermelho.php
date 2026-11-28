@@ -1,12 +1,13 @@
 <?php
 
-require_once 'Cor.php';
+declare(strict_types=1);
 
-class Vermelho implements Cor 
+require_once __DIR__ . '/Cor.php';
+
+class Vermelho implements Cor
 {
-  public function preencher()
-  {
-    return "vermelho";
-  }
+    public function getNome(): string
+    {
+        return 'vermelho';
+    }
 }
-?>

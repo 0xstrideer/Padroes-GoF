@@ -1,43 +1,34 @@
 <?php
 
-require_once 'Visitante.php';
+declare(strict_types=1);
 
-class Departamento
+require_once __DIR__ . '/Elemento.php';
+require_once __DIR__ . '/Funcionario.php';
+
+class Departamento implements Elemento
 {
-  private $nome;
-  private $funcionarios;
+    /** @var Funcionario[] */
+    private array $funcionarios = [];
 
-  public function __construct($nome)
-  {
-    $this -> nome = $nome;
-    $this -> funcionarios = [];
-  }
+    public function __construct(public readonly string $nome)
+    {
+    }
 
-  // ===========================================================================
-  
-  public function getNome()
-  {
-    return $this -> nome;
-  }
+    public function adicionar(Funcionario $funcionario): void
+    {
+        $this->funcionarios[] = $funcionario;
+    }
 
-  public function setNome($nome)
-  {
-    $this -> nome = $nome;
-  }
+    /**
+     * @return Funcionario[]
+     */
+    public function getFuncionarios(): array
+    {
+        return $this->funcionarios;
+    }
 
-  public function getFuncionarios()
-  {
-    return $this -> funcionarios;
-  }
-
-  public function adicionarFuncionario(Funcionario $funcionario)
-  {
-    $this -> funcionarios[] = $funcionario;
-  }
-
-  public function aceitar(Visitante $visitante)
-  {
-      $visitante -> visitarDepartamento($this);
-  }
+    public function aceitar(Visitante $visitante): void
+    {
+        $visitante->visitarDepartamento($this);
+    }
 }
-?>

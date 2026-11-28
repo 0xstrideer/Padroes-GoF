@@ -1,29 +1,23 @@
 <?php
 
-require_once 'Subject.php';
-require_once 'ObserverConcretoA.php';
-require_once 'ObserverConcretoB.php';
-require_once 'ObserverConcretoC.php';
+declare(strict_types=1);
 
-$subject = new Subject();
+require_once __DIR__ . '/Newsletter.php';
+require_once __DIR__ . '/Assinante.php';
 
-$observerA = new ObserverConcretoA("Observador A");
-$observerB = new ObserverConcretoB("Observador B");
-$observerC = new ObserverConcretoC("Observador C");
+$newsletter = new Newsletter();
 
-$subject -> registrarObserver($observerA);
-$subject -> registrarObserver($observerB);
-$subject -> registrarObserver($observerC);
+$ana = new Assinante('Ana');
+$bruno = new Assinante('Bruno');
+$carla = new Assinante('Carla');
 
-echo "Notificando todos os observadores:\n";
-$subject -> notificarObservers();
+$newsletter->inscrever($ana);
+$newsletter->inscrever($bruno);
+$newsletter->inscrever($carla);
 
-$subject -> cancelarRegistroObserver($observerB);
+$newsletter->publicar('PHP 8.4 foi lançado!');
 
-echo "\nNotificando os observadores após o cancelamento de Observer B:\n";
-$subject -> notificarObservers();
+echo PHP_EOL . 'Bruno cancelou a inscrição.' . PHP_EOL . PHP_EOL;
+$newsletter->cancelar($bruno);
 
-$observerA -> setNome("Novo Observador A");
-echo "\nApós alterar o nome do Observador A:\n";
-$subject -> notificarObservers();
-?>
+$newsletter->publicar('Novo artigo sobre padrões de projeto');
